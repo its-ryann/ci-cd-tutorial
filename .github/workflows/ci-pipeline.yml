@@ -29,6 +29,7 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
     name: Setup project, Authorize GitHub Actions to GCP and Docker Hub, and deploy
     steps:
       - name: Checkout
